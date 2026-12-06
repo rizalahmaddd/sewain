@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../storage';
+
+@theme {
+    --font-sans:
+        'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+    --color-sand-50: #f6f3ec;
+    --color-sand-100: #eee8da;
+    --color-sand-200: #e2d9c3;
+    --color-ivory: #fffdf9;
+    --color-forest-950: #062118;
+    --color-forest-900: #093023;
+    --color-forest-800: #0b4431;
+    --color-forest-700: #0e5e43;
+    --color-forest-600: #0f7654;
+    --color-ink-900: #141b18;
+    --color-ink-700: #33403a;
+    --color-ink-500: #5d6b63;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: #f8fafc;
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+@layer utilities {
+    .bg-striped-amber {
+        background-color: #fffbeb;
+        background-image: repeating-linear-gradient(
+            -45deg,
+            rgba(245, 158, 11, 0.14),
+            rgba(245, 158, 11, 0.14) 6px,
+            transparent 6px,
+            transparent 12px
+        );
+    }
+
+    .bg-hatched-grey {
+        background-color: #f1f5f9;
+        background-image: repeating-linear-gradient(
+            -45deg,
+            rgba(100, 116, 139, 0.18),
+            rgba(100, 116, 139, 0.18) 6px,
+            transparent 6px,
+            transparent 12px
+        );
+    }
+}
+
+@media print {
+    @page {
+        margin: 12mm;
+        size: A4 portrait;
+    }
+
+    body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}

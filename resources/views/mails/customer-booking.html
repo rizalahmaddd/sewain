@@ -1,0 +1,36 @@
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>Halo {{.Recipient}},</h1>
+
+{{if .Is "created"}}
+  {{if eq (print .Booking.Status) "confirmed"}}
+<p>Booking kamu di <strong>{{.Shop.Name}}</strong> sudah tercatat dan jadwalnya <strong>sudah terkunci</strong>.</p>
+  {{else}}
+<p>Terima kasih sudah booking di <strong>{{.Shop.Name}}</strong>. Unit sudah kami tahan untukmu sampai <strong>{{.Deadline}}</strong>.</p>
+<p>Transfer <strong>{{.Total}}</strong> ke salah satu rekening berikut, lalu unggah bukti transfernya lewat halaman booking:</p>
+<ul>
+{{range .Shop.BankAccounts.V}}<li>{{.Bank}} {{.AccountNumber}} a.n. {{.AccountName}}</li>{{end}}
+</ul>
+  {{end}}
+{{else if .Is "confirmed"}}
+<p>Pembayaran untuk booking <strong>{{.Booking.Code}}</strong> sudah kami terima. Jadwal kamu <strong>sudah terkunci</strong>, sampai jumpa saat pengambilan unit!</p>
+{{if .Shop.PickupInstructions}}<p>{{.Shop.PickupInstructions}}</p>{{end}}
+{{else if .Is "proof_rejected"}}
+<p>Bukti transfer untuk booking <strong>{{.Booking.Code}}</strong> belum bisa kami terima.</p>
+{{if .Booking.RejectionReason}}<p>Alasan: <em>{{.Booking.RejectionReason}}</em></p>{{end}}
+<p>Unit masih kami tahan sampai <strong>{{.Deadline}}</strong>. Silakan unggah ulang bukti transfer yang benar.</p>
+{{else if .Is "cancelled"}}
+<p>Booking <strong>{{.Booking.Code}}</strong> telah dibatalkan.</p>
+{{if .Booking.CancelReason}}<p>Alasan: <em>{{.Booking.CancelReason}}</em></p>{{end}}
+<p>Kalau ada pertanyaan, balas lewat WhatsApp {{.Shop.Whatsapp}}.</p>
+{{end}}
+
+{{template "mail::panel" (render "summary" .)}}
+
+{{template "mail::button" (dict "Label" "Lihat booking" "URL" (url .BookingPath))}}
+
+<p>Salam,<br>{{.Shop.Name}}</p>
+{{end}}
+
+{{define "summary"}}<strong>{{.Booking.Code}}</strong><br>{{.UnitName}}<br>{{.Period}}<br>Total: {{.Total}}{{end}}

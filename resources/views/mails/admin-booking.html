@@ -1,0 +1,20 @@
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>Halo {{.Recipient}},</h1>
+
+{{if .Is "created"}}
+<p>Ada booking baru masuk dari website. Unit sudah otomatis ditahan di kalender sambil menunggu customer transfer.</p>
+{{else if .Is "proof_uploaded"}}
+<p><strong>{{.Booking.CustomerName}}</strong> sudah mengunggah bukti transfer. Cek dan verifikasi supaya jadwalnya terkunci.</p>
+{{else if .Is "cancelled"}}
+<p>Customer membatalkan booking ini. Jadwal unit sudah kosong lagi.</p>
+{{if .Booking.CancelReason}}<p>Alasan: <em>{{.Booking.CancelReason}}</em></p>{{end}}
+{{end}}
+
+{{template "mail::panel" (render "summary" .)}}
+
+{{template "mail::button" (dict "Label" "Buka di admin" "URL" (url .AdminPath))}}
+{{end}}
+
+{{define "summary"}}<strong>{{.Booking.Code}}</strong><br>{{.Booking.CustomerName}} · {{.Booking.CustomerPhone}}<br>{{.UnitName}}<br>{{.Period}}<br>Total: {{.Total}}{{end}}

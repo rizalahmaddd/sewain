@@ -1,0 +1,46 @@
+name: Bug report
+description: Report something that does not work as expected
+labels: [bug]
+body:
+    - type: textarea
+      id: what
+      attributes:
+          label: What happened?
+          description: Describe the bug and what you expected to happen.
+      validations:
+          required: true
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          placeholder: |
+              1. Open the store and pick a unit for 8-10 Dec
+              2. ...
+              3. See error ...
+      validations:
+          required: true
+    - type: dropdown
+      id: where
+      attributes:
+          label: Area
+          options:
+              - Store / customer booking
+              - Booking lookup / payment proof
+              - Admin panel
+              - Finance / reports / exports
+              - Deploy / setup
+              - Other
+    - type: input
+      id: browser
+      attributes:
+          label: Browser and device
+          placeholder: Chrome 140 on Android, Safari 19 on macOS
+    - type: input
+      id: version
+      attributes:
+          label: sewain version or commit
+    - type: textarea
+      id: logs
+      attributes:
+          label: Logs or screenshots
+          description: Server logs help a lot. Remove customer names, phone numbers, ID card photos, and tokens first.
